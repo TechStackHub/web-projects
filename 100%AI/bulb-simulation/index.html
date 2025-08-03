@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulb Simulation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="bulb off" id="bulb"></div>
+        <button id="toggleBtn">Turn On</button>
+    </div>
+    <script>
+        const bulb = document.getElementById('bulb');
+        const btn = document.getElementById('toggleBtn');
+        let isOn = false;
+        btn.addEventListener('click', () => {
+            isOn = !isOn;
+            bulb.className = 'bulb ' + (isOn ? 'on' : 'off');
+            btn.textContent = isOn ? 'Turn Off' : 'Turn On';
+        });
+    </script>
+</body>
+</html>

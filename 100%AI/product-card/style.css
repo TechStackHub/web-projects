@@ -1,0 +1,126 @@
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #09161d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-card {
+  position: relative;
+  width: 320px;
+  height: 420px;
+  background: rgba(18, 32, 47, 0.95);
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px 0 rgba(0,0,0,0.37);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.4s cubic-bezier(.4,2,.3,1), box-shadow 0.4s;
+}
+
+.product-card::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: -40%;
+  width: 180%;
+  height: 180%;
+  background: linear-gradient(120deg, #1e90ff 0%, #00e6e6 100%);
+  opacity: 0.18;
+  z-index: 0;
+  transform: rotate(-8deg) scale(1);
+  transition: transform 0.7s cubic-bezier(.4,2,.3,1);
+}
+
+.product-card:hover {
+  transform: rotateY(8deg) scale(1.03);
+  box-shadow: 0 16px 48px 0 rgba(30,144,255,0.25);
+}
+
+.product-card:hover::before {
+  transform: rotate(8deg) scale(1.08);
+}
+
+.imgBx {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  margin-top: 32px;
+}
+
+.imgBx img {
+  max-width: 160px;
+  max-height: 160px;
+  filter: drop-shadow(0 8px 24px #1e90ff55);
+  border-radius: 50%;
+  background: #0e2230;
+  padding: 16px;
+  transition: transform 0.4s cubic-bezier(.4,2,.3,1);
+}
+
+.product-card:hover .imgBx img {
+  transform: scale(1.08) rotate(-8deg);
+}
+
+.contentBx {
+  position: relative;
+  width: 100%;
+  padding: 0 32px;
+  text-align: center;
+  z-index: 2;
+  margin-top: 12px;
+}
+
+.contentBx h2 {
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  letter-spacing: 1px;
+}
+
+.price {
+  color: #1e90ff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.buy {
+  opacity: 0;
+  transform: translateY(24px);
+  pointer-events: none;
+  background: linear-gradient(90deg, #1e90ff 0%, #00e6e6 100%);
+  color: #fff;
+  border: none;
+  border-radius: 24px;
+  padding: 12px 36px;
+  font-size: 1rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 16px 0 rgba(30,144,255,0.12);
+  transition: opacity 0.4s cubic-bezier(.4,2,.3,1), transform 0.4s cubic-bezier(.4,2,.3,1);
+}
+
+.product-card:hover .buy {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
